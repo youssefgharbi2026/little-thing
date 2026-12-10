@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f4">
+<title>A Little Invitation ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #fff8f4;
+  --paper: #fffdfb;
+  --rose: #e8798b;
+  --rose-dark: #bd435e;
+  --pink: #f9dce1;
+  --ink: #342b32;
+  --muted: #8b7780;
+  --line: #ead9d8;
+  --gold: #d6a86a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 15%, #ffe6e9 0, transparent 25%),
+    radial-gradient(circle at 90% 85%, #f8e9d8 0, transparent 25%),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 16px;
+}
+
+.card {
+  width: min(760px, 100%);
+  padding: clamp(35px, 6vw, 65px);
+  background: rgba(255,253,251,.92);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 25px 80px rgba(111,67,78,.10);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(214,168,106,.35);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--rose-dark);
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1.15;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.script {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: var(--rose-dark);
+}
+
+.lead {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: #65545d;
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+
+.rule {
+  height: 1px;
+  width: 65px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.actions {
+  display: grid;
+  gap: 14px;
+  max-width: 490px;
+  margin: 30px auto 0;
+}
+
+.choice {
+  border: 1px solid var(--line);
+  background: #fffaf8;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink);
+  font-weight: 600;
+  transition: .25s ease;
+}
+
+.choice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px #a95c6b16;
+  border-color: #e6a3ad;
+}
+
+.choice.primary {
+  background: linear-gradient(135deg, #e9788b, #d85b75);
+  color: white;
+  border-color: #d85b75;
+  font-size: 1.08rem;
+  box-shadow: 0 12px 24px #d85b7527;
+}
+
+.choice.primary:hover {
+  background: linear-gradient(135deg, #e36c81, #c94b68);
+}
+
+.choice.small {
+  font-size: .85rem;
+  padding: 11px 16px;
+  color: #8b7780;
+  border-style: dashed;
+}
+
+.subnote {
+  font-size: .82rem;
+  color: var(--muted);
+  margin-top: 24px;
+}
+
+.back {
+  position: absolute;
+  top: 24px;
+  left: 25px;
+  border: 0;
+  background: transparent;
+  color: #8b737c;
+  padding: 8px 10px;
+  border-radius: 10px;
+  z-index: 5;
+}
+
+.back:hover {
+  background: #f9e9e9;
+  color: var(--rose-dark);
+}
+
+.page {
+  display: none;
+  animation: appear .45s ease both;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 28px auto 0;
+  max-width: 580px;
+}
+
+.option {
+  min-height: 125px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px 14px;
+}
+
+.option .emoji {
+  font-size: 1.6rem;
+}
+
+.option .label {
+  font-weight: 700;
+}
+
+.option .detail {
+  font-size: .78rem;
+  color: #927d85;
+  font-weight: 400;
+}
+
+.final-mark {
+  font-size: 2.8rem;
+  margin: 12px 0 20px;
+}
+
+.final-line {
+  font-size: 1.05rem;
+  color: #695861;
+  line-height: 1.8;
+}
+
+.signature {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: var(--rose-dark);
+  font-size: 1.1rem;
+  margin-top: 22px;
+}
+
+.decor {
+  position: fixed;
+  pointer-events: none;
+  color: #d98b98;
+  opacity: .5;
+  font-size: 23px;
+  animation: float 7s ease-in-out infinite;
+}
+
+.d1 { top: 9%; left: 8%; }
+.d2 { top: 18%; right: 10%; animation-delay: 1s; }
+.d3 { bottom: 12%; left: 13%; animation-delay: 2s; }
+.d4 { bottom: 17%; right: 8%; animation-delay: .5s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+/* Mobile responsive design */
+
+@media(max-width:520px) {
+  .shell {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 60px 23px 35px;
+    border-radius: 22px;
+  }
+
+  .card::before {
+    inset: 8px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .option {
+    min-height: 90px;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .option .detail {
+    width: 100%;
+    text-align: center;
+  }
+
+  .back {
+    top: 16px;
+    left: 14px;
+  }
+
+  .lead {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .choice {
+    padding: 16px;
+    font-size: .95rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<span class="decor d1">✿</span>
+<span class="decor d2">♡</span>
+<span class="decor d3">✧</span>
+<span class="decor d4">❀</span>
+
+<main class="shell">
+<section class="card">
+
+<button class="back" id="backBtn" style="display:none">
+← Back
+</button>
+
+<div class="content">
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="p1">
+
+<div class="eyebrow">A small thought, just for you</div>
+
+<h1>
+Well… I've been enjoying<br>
+talking to you <span class="script">♡</span>
+</h1>
+
+<div class="rule"></div>
+
+<p class="lead">
+But since meeting in person is a little better
+for getting to know each other…
+</p>
+
+<button class="choice primary" onclick="go('p2')">
+I have a tiny question for you ✨
+</button>
+
+<p class="subnote">
+No pressure. Just a little invitation.
+</p>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="p2">
+
+<div class="eyebrow">Please choose wisely</div>
+
+<p class="lead" style="margin-bottom:10px">
+I made this little thing to ask you…
+</p>
+
+<h2>
+Would you go on a<br>
+<span class="script">date with me?</span>
+</h2>
+
+<div class="actions">
+
+<button class="choice primary" onclick="go('p3')">
+YES, OBVIOUSLY 💗
+</button>
+
+<button class="choice small" id="runaway">
+no 🙈
+</button>
+
+<button class="choice" onclick="go('pNope')">
+no you suck 🥲
+</button>
+
+</div>
+
+<p class="subnote">
+Your answer will be received with grace. Mostly.
+</p>
+
+</section>
+
+<!-- FUNNY NO PAGE -->
+
+<section class="page" id="pNope">
+
+<div class="eyebrow">Ouch. Fair enough?</div>
+
+<div class="final-mark">💔</div>
+
+<h2>
+Okay, that was<br>
+emotionally hard.
+</h2>
+
+<p class="final-line">
+… I need a moment 😔
+</p>
+
+<button class="choice" onclick="go('p2')" style="margin:28px auto 0">
+Give me another chance? ↺
+</button>
+
+</section>
+
+<!-- YES PAGE -->
+
+<section class="page" id="p3">
+
+<div class="eyebrow">Wait a second…</div>
+
+<h2>
+Wait… you said<br>
+<span class="script">YES??</span> 🥹
+</h2>
+
+<p class="lead">
+Well, look at us. This is getting exciting.
+</p>
+
+<div class="actions">
+
+<button class="choice" onclick="go('p4')">
+I'll let you choose since you've probably
+already planned what we can do 😌
+</button>
+
+<button class="choice primary" onclick="go('p5')">
+I want to see the different options 👀
+</button>
+
+</div>
+
+</section>
+
+<!-- INSTAGRAM PAGE -->
+
+<section class="page" id="p4">
+
+<div class="eyebrow">Excellent delegation</div>
+
+<div class="final-mark">😭✨</div>
+
+<h2>Coooooool!</h2>
+
+<p class="final-line">
+See you on Instagram to continue the conversation.
+</p>
+
+<div class="signature">
+I promise I'm more decisive in person.
+</div>
+
+</section>
+
+<!-- DATE OPTIONS -->
+
+<section class="page" id="p5">
+
+<div class="eyebrow">The date menu</div>
+
+<h2>
+Choose your <span class="script">vibe</span> ✨
+</h2>
+
+<p class="lead">
+A few possibilities… and absolutely no wrong answers.
+</p>
+
+<div class="options">
+
+<button class="choice option" onclick="finish('Fancy dinner? Look at you being all sophisticated 🍷')">
+<span class="emoji">🍷</span>
+<span class="label">Fancy dinner</span>
+<span class="detail">A little dressed up, a little delicious</span>
+</button>
+
+<button class="choice option" onclick="finish('Fun and games? That’s brave. I respect the competitive spirit 😌🎮')">
+<span class="emoji">🎮</span>
+<span class="label">Fun and games</span>
+<span class="detail">May the best flirt win</span>
+</button>
+
+<button class="choice option" onclick="finish('Walking and chatting? I like it 🌙🚶‍♂️')">
+<span class="emoji">🌙</span>
+<span class="label">Walking & chatting</span>
+<span class="detail">Good conversation, no rush</span>
+</button>
+
+<button class="choice option" onclick="finish('Coffee and vibes? Easy yes. ☕😌')">
+<span class="emoji">☕</span>
+<span class="label">Coffee and vibes</span>
+<span class="detail">Simple plan, potentially great story</span>
+</button>
+
+<button class="choice option" onclick="finish('A tennis match? Cute. I’ll try not to let the score ruin our chemistry 🎾😉')">
+<span class="emoji">🎾</span>
+<span class="label">Tennis match</span>
+<span class="detail">Chemistry… and maybe a tie-break</span>
+</button>
+
+<button class="choice option" onclick="finish('A trip already? Bold. I admire your commitment to the plot ✈️🗺️')">
+<span class="emoji">✈️</span>
+<span class="label">Plan a little trip</span>
+<span class="detail">If you're crazy enough…</span>
+</button>
+
+</div>
+
+</section>
+
+<!-- FINAL RESULT -->
+
+<section class="page" id="p6">
+
+<div class="eyebrow">It's a date-ish</div>
+
+<div class="final-mark">💌</div>
+
+<h2>That sounds lovely ✨</h2>
+
+<p class="final-line" id="finalText"></p>
+
+<div class="rule"></div>
+
+<p class="final-line">
+See you on Instagram.
+</p>
+
+<div class="signature">
+Now the fun part: making it happen ✨
+</div>
+
+</section>
+
+</div>
+</section>
+</main>
+
+<script>
+let historyPages = ["p1"];
+let currentPage = "p1";
+
+function go(id) {
+  document.getElementById(currentPage).classList.remove("active");
+
+  historyPages.push(id);
+  currentPage = id;
+
+  document.getElementById(id).classList.add("active");
+
+  document.getElementById("backBtn").style.display =
+    id === "p1" ? "none" : "inline-block";
+}
+
+document.getElementById("backBtn").addEventListener("click", function() {
+
+  if(historyPages.length <= 1) return;
+
+  document.getElementById(currentPage).classList.remove("active");
+
+  historyPages.pop();
+  currentPage = historyPages[historyPages.length - 1];
+
+  document.getElementById(currentPage).classList.add("active");
+
+  document.getElementById("backBtn").style.display =
+    currentPage === "p1" ? "none" : "inline-block";
+});
+
+const noButton = document.getElementById("runaway");
+
+function moveNoButton() {
+  const parent = noButton.parentElement;
+  const parentRect = parent.getBoundingClientRect();
+
+  const maxX = Math.max(0, parentRect.width - noButton.offsetWidth);
+
+  const randomX = Math.random() * maxX - maxX / 2;
+  const randomY = Math.random() * 180 - 90;
+
+  noButton.style.position = "relative";
+  noButton.style.left = randomX + "px";
+  noButton.style.transform = "translateY(" + randomY + "px)";
+}
+
+noButton.addEventListener("mouseenter", moveNoButton);
+
+noButton.addEventListener("touchstart", function(event) {
+  event.preventDefault();
+  moveNoButton();
+}, {passive:false});
+
+noButton.addEventListener("click", function(event) {
+  event.preventDefault();
+  moveNoButton();
+});
+
+function finish(message) {
+  document.getElementById("finalText").textContent = message;
+  go("p6");
+}
+</script>
+
+</body>
+</html>
